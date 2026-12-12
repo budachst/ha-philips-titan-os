@@ -217,6 +217,26 @@ class PhilipsTV(_BasePhilipsTV):
                 return found, str(ch["ccid"])
         return None
 
+    # Titan OS has no source list (sources returns 403). The context only
+    # tells whether the tuner or an external input (HDMI) is active, not which
+    # HDMI port.
+    SOURCE_TV = "TV"
+    SOURCE_HDMI = "HDMI"
+
+    @property
+    def active_source(self) -> str | None:
+        """Return SOURCE_TV, SOURCE_HDMI or None if unknown."""
+        level1 = (self.context or {}).get("level1") or ""
+        if level1 == "WatchExtension":
+            return self.SOURCE_HDMI
+        if level1.startswith("Watch"):
+            return self.SOURCE_TV
+        return None
+
+    async def watch_tv(self) -> bool:
+        """Switch back to the tuner (TV key)."""
+        return await self.sendKey("WatchTV")
+
     # Read-only endpoints checked for diagnostics, to find out how Titan OS
     # handles input sources. GET only, nothing is changed on the TV.
     PROBE_PATHS = (

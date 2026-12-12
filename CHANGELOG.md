@@ -4,6 +4,12 @@ Alle nennenswerten Änderungen an der Integration `philips_titan`.
 Versionen folgen [Semantic Versioning](https://semver.org/lang/de/): `MAJOR.MINOR.PATCH`.
 Die Version steht in `src/philips_titan/manifest.json`.
 
+## [0.3.0] – 2026-12-12
+
+### Neu
+- Media-Player zeigt die aktive Quelle „TV“ oder „HDMI“ (Titan OS meldet nicht, welcher HDMI-Anschluss). Bei HDMI ist „HDMI“ der Titel.
+- Quellenauswahl „TV“ schaltet per Taste `WatchTV` zurück zum Tuner. „HDMI“ ist nicht auswählbar, Titan OS bietet dafür keine Schnittstelle.
+
 ## [0.2.1] – 2026-12-12
 
 ### Neu

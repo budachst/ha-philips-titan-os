@@ -114,9 +114,20 @@ class PhilipsTVMediaPlayer(PhilipsJsEntity, MediaPlayerEntity):
 
     @override
     async def async_select_source(self, source: str) -> None:
-        """Set the input source."""
-        if source_id := _inverted(self._sources).get(source):
+        """Set the input source.
+
+        Titan OS only allows switching back to the tuner; an HDMI input
+        cannot be selected via the API.
+        """
+        if source == self._tv.SOURCE_TV:
+            if not await self._tv.watch_tv():
+                raise HomeAssistantError("TV did not accept the WatchTV key")
+        elif source_id := _inverted(self._sources).get(source):
             await self._tv.setSource(source_id)
+        else:
+            raise HomeAssistantError(
+                f"Source {source} cannot be selected on Titan OS"
+            )
         await self._async_update_soon()
 
     @override
@@ -497,8 +508,13 @@ class PhilipsTVMediaPlayer(PhilipsJsEntity, MediaPlayerEntity):
             for srcid, source in (self._tv.sources or {}).items()
         }
 
-        self._attr_source = self._sources.get(self._tv.source_id)
-        self._attr_source_list = list(self._sources.values())
+        if self._sources:
+            self._attr_source = self._sources.get(self._tv.source_id)
+            self._attr_source_list = list(self._sources.values())
+        else:
+            # Titan OS: only tuner vs. external input is known.
+            self._attr_source = self._tv.active_source
+            self._attr_source_list = [self._tv.SOURCE_TV, self._tv.SOURCE_HDMI]
 
         self._attr_app_id = self._tv.application_id
         if app := self._tv.applications.get(self._tv.application_id):
@@ -528,7 +544,9 @@ class PhilipsTVMediaPlayer(PhilipsJsEntity, MediaPlayerEntity):
         else:
             self._attr_media_content_type = None
             self._attr_media_content_id = None
-            self._attr_media_title = self._sources.get(self._tv.source_id)
+            self._attr_media_title = (
+                self._sources.get(self._tv.source_id) or self._tv.active_source
+            )
             self._attr_media_channel = None
 
         self._attr_assumed_state = True
