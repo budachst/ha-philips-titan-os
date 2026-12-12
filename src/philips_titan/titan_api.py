@@ -48,13 +48,19 @@ class PhilipsTV(_BasePhilipsTV):
     # active list, so this is the best guess for it.
     last_list_id: str | None = None
 
+    # Last raw activities/tv answer, for diagnostics.
+    channel_raw: str | None = None
+
     async def getChannelId(self):
         try:
             r = await self.getReq("activities/tv")
+            self.channel_raw = repr(r)
         except NoneJsonData as err:
+            self.channel_raw = str(err)
             r = _parse_raw_channel(
                 str(err), self.last_list_id or self.preferred_list_id
             )
+        LOG.debug("activities/tv raw: %s", self.channel_raw)
         self.channel = r
         return r
 

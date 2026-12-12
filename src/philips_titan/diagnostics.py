@@ -49,6 +49,8 @@ async def async_get_config_entry_diagnostics(
             "screenstate": api.screenstate,
             "on": api.on,
             "channel": api.channel,
+            "channel_raw": api.channel_raw,
+            "last_list_id": api.last_list_id,
             "channels": api.channels,
             "channel_lists": api.channel_lists,
             "favorite_lists": api.favorite_lists,
