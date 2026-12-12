@@ -63,6 +63,8 @@ class PhilipsTV(_BasePhilipsTV):
     # change via the API, so this one is shown until the TV's answer changes.
     _own_channel: dict | None = None
     _own_channel_raw: str | None = None
+    # Last channel seen on the tuner, to switch back from HDMI.
+    last_tv_ccid: str | None = None
 
     async def getChannelId(self):
         try:
@@ -87,6 +89,8 @@ class PhilipsTV(_BasePhilipsTV):
                 self._own_channel_raw = None
 
         self.channel = r
+        if ccid := ((r or {}).get("channel") or {}).get("ccid"):
+            self.last_tv_ccid = str(ccid)
         return r
 
     async def setChannel(self, ccid, list_id=None):
@@ -234,8 +238,23 @@ class PhilipsTV(_BasePhilipsTV):
         return None
 
     async def watch_tv(self) -> bool:
-        """Switch back to the tuner (TV key)."""
-        return await self.sendKey("WatchTV")
+        """Switch back to the tuner.
+
+        Titan OS rejects the WatchTV key. Fallback: tune the last channel
+        seen on the tuner (or the first channel of the preferred list).
+        """
+        if await self.sendKey("WatchTV"):
+            return True
+        LOG.debug("WatchTV key rejected, tuning last channel instead")
+        target = None
+        if self.last_tv_ccid:
+            target = self.resolve_channel(self.last_tv_ccid)
+        if not target and (channels := self.list_channels(self.preferred_list_id)):
+            target = (self.preferred_list_id, str(channels[0]["ccid"]))
+        if not target:
+            return False
+        list_id, ccid = target
+        return bool(await self.setChannel(ccid, list_id))
 
     # Read-only endpoints checked for diagnostics, to find out how Titan OS
     # handles input sources. GET only, nothing is changed on the TV.

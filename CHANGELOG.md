@@ -4,6 +4,11 @@ Alle nennenswerten Änderungen an der Integration `philips_titan`.
 Versionen folgen [Semantic Versioning](https://semver.org/lang/de/): `MAJOR.MINOR.PATCH`.
 Die Version steht in `src/philips_titan/manifest.json`.
 
+## [0.3.1] – 2026-12-12
+
+### Behoben
+- Quellenauswahl „TV“: Titan OS lehnt die Taste `WatchTV` ab. Stattdessen wird der zuletzt gesehene Sender (sonst der erste der Standardliste) neu eingestellt.
+
 ## [0.3.0] – 2026-12-12
 
 ### Neu

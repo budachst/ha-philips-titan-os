@@ -121,7 +121,7 @@ class PhilipsTVMediaPlayer(PhilipsJsEntity, MediaPlayerEntity):
         """
         if source == self._tv.SOURCE_TV:
             if not await self._tv.watch_tv():
-                raise HomeAssistantError("TV did not accept the WatchTV key")
+                raise HomeAssistantError("Unable to switch back to TV")
         elif source_id := _inverted(self._sources).get(source):
             await self._tv.setSource(source_id)
         else:
