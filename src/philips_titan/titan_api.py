@@ -50,17 +50,32 @@ class PhilipsTV(_BasePhilipsTV):
 
     # Last raw activities/tv answer, for diagnostics.
     channel_raw: str | None = None
+    # Channel set from HA. Titan OS reports a wrong channel after a channel
+    # change via the API, so this one is shown until the TV's answer changes.
+    _own_channel: dict | None = None
+    _own_channel_raw: str | None = None
 
     async def getChannelId(self):
         try:
             r = await self.getReq("activities/tv")
-            self.channel_raw = repr(r)
+            raw = repr(r)
         except NoneJsonData as err:
-            self.channel_raw = str(err)
-            r = _parse_raw_channel(
-                str(err), self.last_list_id or self.preferred_list_id
-            )
-        LOG.debug("activities/tv raw: %s", self.channel_raw)
+            raw = str(err)
+            r = _parse_raw_channel(raw, self.last_list_id or self.preferred_list_id)
+        LOG.debug("activities/tv raw: %s", raw)
+        self.channel_raw = raw
+
+        if self._own_channel is not None:
+            if self._own_channel_raw is None:
+                # First answer after our channel change: remember it.
+                self._own_channel_raw = raw
+            if raw == self._own_channel_raw:
+                r = self._own_channel
+            else:
+                LOG.debug("TV reports another channel, dropping own channel")
+                self._own_channel = None
+                self._own_channel_raw = None
+
         self.channel = r
         return r
 
@@ -68,6 +83,13 @@ class PhilipsTV(_BasePhilipsTV):
         result = await super().setChannel(ccid, list_id)
         if result:
             self.last_list_id = list_id
+            name = ((self.channels or {}).get(str(ccid)) or {}).get("name", "")
+            self._own_channel = {
+                "channel": {"ccid": int(ccid), "name": name},
+                "channelList": {"id": list_id} if list_id else {},
+            }
+            self._own_channel_raw = None
+            self.channel = self._own_channel
         return result
 
     def list_ids(self) -> list[str]:
