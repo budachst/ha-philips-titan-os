@@ -222,20 +222,13 @@ class PhilipsTVMediaPlayer(PhilipsJsEntity, MediaPlayerEntity):
         return None
 
     async def async_play_media_channel(self, media_id: str):
-        """Play a channel."""
-        list_id, _, channel_id = media_id.partition("/")
-        if channel_id:
-            await self._tv.setChannel(channel_id, list_id)
-            await self._async_update_soon()
-            return
-
-        for channel in self._tv.channels_current:
-            if channel.get("preset") == media_id:
-                await self._tv.setChannel(channel["ccid"], self._tv.channel_list_id)
-                await self._async_update_soon()
-                return
-
-        raise HomeAssistantError(f"Unable to find channel {media_id}")
+        """Play a channel, preferably via the preferred channel list."""
+        if not (target := self._tv.resolve_channel(media_id)):
+            raise HomeAssistantError(f"Unable to find channel {media_id}")
+        list_id, ccid = target
+        _LOGGER.debug("Switching to channel %s in list %s", ccid, list_id)
+        await self._tv.setChannel(ccid, list_id)
+        await self._async_update_soon()
 
     @override
     async def async_play_media(
@@ -503,7 +496,9 @@ class PhilipsTVMediaPlayer(PhilipsJsEntity, MediaPlayerEntity):
 
         if self._tv.channel_active:
             self._attr_media_content_type = MediaType.CHANNEL
-            self._attr_media_content_id = f"all/{self._tv.channel_id}"
+            self._attr_media_content_id = (
+                f"{self._tv.channel_list_id}/{self._tv.channel_id}"
+            )
             self._attr_media_title = self._tv.channels.get(self._tv.channel_id, {}).get(
                 "name"
             )

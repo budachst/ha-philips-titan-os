@@ -77,10 +77,12 @@
     "step": {
       "init": {
         "data": {
-          "allow_notify": "Benachrichtigungsdienst erlauben"
+          "allow_notify": "Benachrichtigungsdienst erlauben",
+          "channel_list": "Senderliste"
         },
         "data_description": {
-          "allow_notify": "Nutzt den Benachrichtigungsdienst des Fernsehers statt regelmäßiger Abfragen. Zustandsänderungen kommen dadurch schneller an, manche Fernseher reagieren damit aber wegen Firmware-Fehlern nicht mehr."
+          "allow_notify": "Nutzt den Benachrichtigungsdienst des Fernsehers statt regelmäßiger Abfragen. Zustandsänderungen kommen dadurch schneller an, manche Fernseher reagieren damit aber wegen Firmware-Fehlern nicht mehr.",
+          "channel_list": "ID der Senderliste für Senderwechsel, z. B. favsat (Bevorzugte Satellitensender) oder allsat (Alle Satellitensender). Sender werden in dieser Liste gesucht, damit der Fernseher auf ihr bleibt."
         }
       }
     }

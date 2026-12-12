@@ -77,10 +77,12 @@
     "step": {
       "init": {
         "data": {
-          "allow_notify": "Allow notification service"
+          "allow_notify": "Allow notification service",
+          "channel_list": "Channel list"
         },
         "data_description": {
-          "allow_notify": "Allow the usage of data notification service on TV instead of periodic polling. This allows faster reaction to state changes on the TV, however, some TV's will stop responding with this activated due to firmware bugs."
+          "allow_notify": "Allow the usage of data notification service on TV instead of periodic polling. This allows faster reaction to state changes on the TV, however, some TV's will stop responding with this activated due to firmware bugs.",
+          "channel_list": "ID of the channel list used for channel changes, e.g. favsat (satellite favourites) or allsat (all satellite channels). Channels are looked up in this list so the TV stays on it."
         }
       }
     }

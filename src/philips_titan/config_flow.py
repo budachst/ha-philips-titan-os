@@ -35,7 +35,15 @@ from homeassistant.helpers.schema_config_entry_flow import (
 from homeassistant.helpers.service_info.zeroconf import ZeroconfServiceInfo
 
 from . import LOGGER
-from .const import CONF_ALLOW_NOTIFY, CONF_SYSTEM, CONST_APP_ID, CONST_APP_NAME, DOMAIN
+from .const import (
+    CONF_ALLOW_NOTIFY,
+    CONF_CHANNEL_LIST,
+    CONF_SYSTEM,
+    CONST_APP_ID,
+    CONST_APP_NAME,
+    DEFAULT_CHANNEL_LIST,
+    DOMAIN,
+)
 from .coordinator import PhilipsTVConfigEntry
 from .titan_api import PhilipsTV
 
@@ -54,6 +62,9 @@ USER_SCHEMA = probatio.Schema(
 OPTIONS_SCHEMA = probatio.Schema(
     {
         probatio.Optional(CONF_ALLOW_NOTIFY, default=False): selector.BooleanSelector(),
+        probatio.Optional(
+            CONF_CHANNEL_LIST, default=DEFAULT_CHANNEL_LIST
+        ): selector.TextSelector(),
     }
 )
 OPTIONS_FLOW = {

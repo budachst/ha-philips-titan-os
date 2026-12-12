@@ -13,7 +13,7 @@ from homeassistant.const import (
 )
 from homeassistant.core import HomeAssistant
 
-from .const import CONF_SYSTEM
+from .const import CONF_CHANNEL_LIST, CONF_SYSTEM, DEFAULT_CHANNEL_LIST
 from .coordinator import PhilipsTVConfigEntry, PhilipsTVDataUpdateCoordinator
 from .titan_api import PhilipsTV
 
@@ -38,6 +38,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: PhilipsTVConfigEntry) ->
         username=entry.data.get(CONF_USERNAME),
         password=entry.data.get(CONF_PASSWORD),
         system=system,
+    )
+    tvapi.preferred_list_id = (
+        entry.options.get(CONF_CHANNEL_LIST, DEFAULT_CHANNEL_LIST) or None
     )
     coordinator = PhilipsTVDataUpdateCoordinator(hass, entry, tvapi)
 
