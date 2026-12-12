@@ -42,20 +42,34 @@ def _same_name(a: str | None, b: str | None) -> bool:
 class PhilipsTV(_BasePhilipsTV):
     """JointSPACE API with Titan OS workarounds."""
 
-    # Channel list (or favourite list) id used for channel changes.
+    # Default channel list (or favourite list) id for channel changes.
     preferred_list_id: str | None = None
+    # List of the last channel change from HA. Titan OS does not report the
+    # active list, so this is the best guess for it.
+    last_list_id: str | None = None
 
     async def getChannelId(self):
         try:
             r = await self.getReq("activities/tv")
         except NoneJsonData as err:
-            r = _parse_raw_channel(str(err), self.preferred_list_id)
+            r = _parse_raw_channel(
+                str(err), self.last_list_id or self.preferred_list_id
+            )
         self.channel = r
         return r
 
-    def preferred_channels(self) -> list[dict]:
-        """Return the channels of the preferred list, with names."""
-        list_id = self.preferred_list_id
+    async def setChannel(self, ccid, list_id=None):
+        result = await super().setChannel(ccid, list_id)
+        if result:
+            self.last_list_id = list_id
+        return result
+
+    def list_ids(self) -> list[str]:
+        """Return the ids of all channel lists and favourite lists."""
+        return [*(self.channel_lists or {}), *(self.favorite_lists or {})]
+
+    def list_channels(self, list_id: str | None) -> list[dict]:
+        """Return the channels of a channel or favourite list, with names."""
         if not list_id:
             return []
         if favorites := (self.favorite_lists or {}).get(list_id):
@@ -71,6 +85,21 @@ class PhilipsTV(_BasePhilipsTV):
             return [ch for ch in channel_list.get("Channel", []) if ch.get("name")]
         return []
 
+    def _find(self, channels: list[dict], value: str, allow_preset: bool) -> str | None:
+        """Return the ccid in channels matching a ccid, preset or name."""
+        for ch in channels:
+            if str(ch["ccid"]) == value:
+                return value
+        if allow_preset:
+            for ch in channels:
+                if str(ch.get("preset")) == value:
+                    return str(ch["ccid"])
+        name = (self.channels or {}).get(value, {}).get("name") or value
+        for ch in channels:
+            if _same_name(ch.get("name"), name):
+                return str(ch["ccid"])
+        return None
+
     def _list_containing(self, ccid: str) -> str | None:
         """Return the id of a channel list that contains this ccid."""
         for list_id, channel_list in (self.channel_lists or {}).items():
@@ -78,37 +107,34 @@ class PhilipsTV(_BasePhilipsTV):
                 return list_id
         return None
 
-    def resolve_channel(self, media_id: str) -> tuple[str, str] | None:
+    def resolve_channel(
+        self, media_id: str, list_id: str | None = None
+    ) -> tuple[str, str] | None:
         """Return (list_id, ccid) for a channel request.
 
-        media_id is "<list>/<ccid>", a bare ccid, a preset number of the
-        preferred list, or a channel name. A channel that also exists in the
-        preferred list (same ccid or same name) is switched to via that list,
-        so the TV keeps the preferred list active.
+        media_id is "<list>/<ccid>", a bare ccid, a preset number or a
+        channel name. With list_id the channel must be in that list.
+        Otherwise the preferred list is tried first (same ccid or same
+        name), so the TV keeps it active, then any list containing it.
         """
-        list_id, _, value = media_id.partition("/")
+        hint, _, value = media_id.partition("/")
         if not value:
-            list_id, value = "", list_id
+            hint, value = "", hint
         value = value.strip()
-
-        preferred = self.preferred_channels()
-        if preferred:
-            target = self.preferred_list_id
-            for ch in preferred:
-                if str(ch["ccid"]) == value:
-                    return target, value
-            if not list_id:
-                for ch in preferred:
-                    if str(ch.get("preset")) == value:
-                        return target, str(ch["ccid"])
-            name = (self.channels or {}).get(value, {}).get("name") or value
-            for ch in preferred:
-                if _same_name(ch.get("name"), name):
-                    return target, str(ch["ccid"])
+        allow_preset = not hint
 
         if list_id:
-            LOG.info("Channel %s not in preferred list, using list %s", value, list_id)
-            return list_id, value
+            ccid = self._find(self.list_channels(list_id), value, allow_preset)
+            return (list_id, ccid) if ccid else None
+
+        if ccid := self._find(
+            self.list_channels(self.preferred_list_id), value, allow_preset
+        ):
+            return self.preferred_list_id, ccid
+
+        if hint:
+            LOG.info("Channel %s not in preferred list, using list %s", value, hint)
+            return hint, value
         if found := self._list_containing(value):
             LOG.info("Channel %s not in preferred list, using list %s", value, found)
             return found, value

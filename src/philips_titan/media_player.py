@@ -20,7 +20,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.trigger import PluggableAction
 
 from . import LOGGER as _LOGGER
-from .const import TV_STATE_OFF
+from .const import CONF_CHANNEL_LIST, TV_STATE_OFF
 from .coordinator import PhilipsTVConfigEntry, PhilipsTVDataUpdateCoordinator
 from .entity import PhilipsJsEntity
 from .helpers import async_get_turn_on_trigger
@@ -221,10 +221,18 @@ class PhilipsTVMediaPlayer(PhilipsJsEntity, MediaPlayerEntity):
             )
         return None
 
-    async def async_play_media_channel(self, media_id: str):
-        """Play a channel, preferably via the preferred channel list."""
-        if not (target := self._tv.resolve_channel(media_id)):
-            raise HomeAssistantError(f"Unable to find channel {media_id}")
+    async def async_play_media_channel(
+        self, media_id: str, channel_list: str | None = None
+    ):
+        """Play a channel, from channel_list or the preferred channel list."""
+        if channel_list and channel_list not in self._tv.list_ids():
+            raise HomeAssistantError(
+                f"Unknown channel list {channel_list}, "
+                f"available: {', '.join(self._tv.list_ids())}"
+            )
+        if not (target := self._tv.resolve_channel(media_id, channel_list)):
+            where = f" in list {channel_list}" if channel_list else ""
+            raise HomeAssistantError(f"Unable to find channel {media_id}{where}")
         list_id, ccid = target
         _LOGGER.debug("Switching to channel %s in list %s", ccid, list_id)
         await self._tv.setChannel(ccid, list_id)
@@ -238,7 +246,9 @@ class PhilipsTVMediaPlayer(PhilipsJsEntity, MediaPlayerEntity):
         _LOGGER.debug("Call play media type <%s>, Id <%s>", media_type, media_id)
 
         if media_type == MediaType.CHANNEL:
-            await self.async_play_media_channel(media_id)
+            # Optional list from the service call: data.extra.channel_list
+            extra = kwargs.get("extra") or {}
+            await self.async_play_media_channel(media_id, extra.get(CONF_CHANNEL_LIST))
         elif media_type == MediaType.APP:
             if app := self._tv.applications.get(media_id):
                 await self._tv.setApplication(app["intent"])
