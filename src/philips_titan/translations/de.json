@@ -83,11 +83,13 @@
       "init": {
         "data": {
           "allow_notify": "Benachrichtigungsdienst erlauben",
-          "channel_list": "Standard-Senderliste"
+          "channel_list": "Standard-Senderliste",
+          "soundbar": "Ton über Soundbar (ARC)"
         },
         "data_description": {
           "allow_notify": "Nutzt den Benachrichtigungsdienst des Fernsehers statt regelmäßiger Abfragen. Zustandsänderungen kommen dadurch schneller an, manche Fernseher reagieren damit aber wegen Firmware-Fehlern nicht mehr.",
-          "channel_list": "ID der Senderliste für Senderwechsel, z. B. favsat (Bevorzugte Satellitensender) oder allsat (Alle Satellitensender). Sender werden in dieser Liste gesucht, damit der Fernseher auf ihr bleibt. Ein einzelner Aufruf kann mit extra: channel_list eine andere Liste verwenden."
+          "channel_list": "ID der Senderliste für Senderwechsel, z. B. favsat (Bevorzugte Satellitensender) oder allsat (Alle Satellitensender). Sender werden in dieser Liste gesucht, damit der Fernseher auf ihr bleibt. Ein einzelner Aufruf kann mit extra: channel_list eine andere Liste verwenden.",
+          "soundbar": "Aktivieren, wenn der Ton per ARC über eine Soundbar läuft. Der Lautstärkewert des Fernsehers gilt dann nicht: Lautstärke-Schieber und -Anzeige werden ausgeblendet, Lauter/Leiser funktionieren weiter (per CEC)."
         }
       }
     }

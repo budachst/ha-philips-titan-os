@@ -83,11 +83,13 @@
       "init": {
         "data": {
           "allow_notify": "Allow notification service",
-          "channel_list": "Default channel list"
+          "channel_list": "Default channel list",
+          "soundbar": "Sound via soundbar (ARC)"
         },
         "data_description": {
           "allow_notify": "Allow the usage of data notification service on TV instead of periodic polling. This allows faster reaction to state changes on the TV, however, some TV's will stop responding with this activated due to firmware bugs.",
-          "channel_list": "ID of the channel list used for channel changes, e.g. favsat (satellite favourites) or allsat (all satellite channels). Channels are looked up in this list so the TV stays on it. A single call can use another list with extra: channel_list."
+          "channel_list": "ID of the channel list used for channel changes, e.g. favsat (satellite favourites) or allsat (all satellite channels). Channels are looked up in this list so the TV stays on it. A single call can use another list with extra: channel_list.",
+          "soundbar": "Enable if sound goes to a soundbar via ARC. The TV's volume value then does not apply: the volume slider and level are hidden, volume up/down keys still work (via CEC)."
         }
       }
     }

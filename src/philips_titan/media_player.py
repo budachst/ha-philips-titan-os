@@ -20,7 +20,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.trigger import PluggableAction
 
 from . import LOGGER as _LOGGER
-from .const import CONF_CHANNEL_LIST, TV_STATE_OFF
+from .const import CONF_CHANNEL_LIST, CONF_SOUNDBAR, TV_STATE_OFF
 from .coordinator import PhilipsTVConfigEntry, PhilipsTVDataUpdateCoordinator
 from .entity import PhilipsJsEntity
 from .helpers import async_get_turn_on_trigger
@@ -74,6 +74,9 @@ class PhilipsTVMediaPlayer(PhilipsJsEntity, MediaPlayerEntity):
         """Initialize the Philips TV."""
         self._tv = coordinator.api
         self._sources: dict[str, str] = {}
+        # Sound via soundbar (ARC): the TV's volume value does not apply,
+        # only the volume keys reach the soundbar via CEC.
+        self._soundbar = coordinator.config_entry.options.get(CONF_SOUNDBAR, False)
         self._attr_unique_id = coordinator.unique_id
         self._attr_state = MediaPlayerState.OFF
 
@@ -103,6 +106,8 @@ class PhilipsTVMediaPlayer(PhilipsJsEntity, MediaPlayerEntity):
     def supported_features(self) -> MediaPlayerEntityFeature:
         """Flag media player features that are supported."""
         supports = SUPPORT_PHILIPS_JS
+        if self._soundbar:
+            supports &= ~MediaPlayerEntityFeature.VOLUME_SET
         if self._turn_on or (self._tv.on and self._tv.powerstate is not None):
             supports |= MediaPlayerEntityFeature.TURN_ON
         return supports
@@ -501,7 +506,7 @@ class PhilipsTVMediaPlayer(PhilipsJsEntity, MediaPlayerEntity):
         else:
             self._attr_app_name = None
 
-        self._attr_volume_level = self._tv.volume
+        self._attr_volume_level = None if self._soundbar else self._tv.volume
         self._attr_is_volume_muted = self._tv.muted
 
         if self._tv.channel_active:

@@ -38,6 +38,7 @@ from . import LOGGER
 from .const import (
     CONF_ALLOW_NOTIFY,
     CONF_CHANNEL_LIST,
+    CONF_SOUNDBAR,
     CONF_SYSTEM,
     CONST_APP_ID,
     CONST_APP_NAME,
@@ -65,6 +66,7 @@ OPTIONS_SCHEMA = probatio.Schema(
         probatio.Optional(
             CONF_CHANNEL_LIST, default=DEFAULT_CHANNEL_LIST
         ): selector.TextSelector(),
+        probatio.Optional(CONF_SOUNDBAR, default=False): selector.BooleanSelector(),
     }
 )
 OPTIONS_FLOW = {

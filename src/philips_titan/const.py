@@ -5,6 +5,7 @@ CONF_SYSTEM = "system"
 CONF_ALLOW_NOTIFY = "allow_notify"
 CONF_CHANNEL_LIST = "channel_list"
 DEFAULT_CHANNEL_LIST = "favsat"
+CONF_SOUNDBAR = "soundbar"
 
 CONST_APP_ID = "homeassistant.io"
 CONST_APP_NAME = "Home Assistant"
