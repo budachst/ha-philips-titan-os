@@ -10,12 +10,23 @@ Diese Anleitung beschreibt, wie du die Custom-Integration `philips_titan` in Hom
 - Feste IP-Adresse für den Fernseher (DHCP-Reservierung im Router), damit die Verbindung nach einem Neustart des Routers erhalten bleibt.
 - Zugriff auf den Ordner `/config` von Home Assistant, z. B. über das Add-on **Samba share**, **Studio Code Server** oder **Terminal & SSH**.
 
-## 1. Dateien kopieren
+## 1. Installieren
 
-1. Lege in Home Assistant den Ordner `/config/custom_components/philips_titan/` an (`custom_components` gibt es eventuell schon).
-2. Kopiere den **gesamten Inhalt** von `src/philips_titan/` aus diesem Repository dorthin, einschließlich der Unterordner `translations/` und (falls vorhanden) `brand/`.
+### Variante A: über HACS (empfohlen)
 
-   Danach sieht es so aus:
+Voraussetzung: [HACS](https://hacs.xyz) ist installiert.
+
+1. HACS öffnen → oben rechts **⋮** → **Benutzerdefinierte Repositories**.
+2. Repository: `https://github.com/budachst/ha-philips-titan-os`, Typ: **Integration** → **Hinzufügen**.
+3. In HACS nach **„Philips TV (Titan OS)“** suchen → öffnen → **Herunterladen** (neueste Version).
+4. Home Assistant **neu starten**.
+
+HACS meldet danach neue Versionen selbst und aktualisiert auf Knopfdruck.
+
+### Variante B: manuell
+
+1. Lege in Home Assistant den Ordner `/config/custom_components/philips_titan/` an (`custom_components` gibt es eventuell schon). Zugriff z. B. über das Add-on **Samba share**, **Studio Code Server** oder **Terminal & SSH**.
+2. Kopiere den **gesamten Inhalt** von `custom_components/philips_titan/` aus diesem Repository dorthin, einschließlich `translations/`.
 
    ```text
    /config/custom_components/philips_titan/
@@ -28,13 +39,20 @@ Diese Anleitung beschreibt, wie du die Custom-Integration `philips_titan` in Hom
    │   ├── de.json
    │   └── en.json
    └── brand/            (optional, siehe Abschnitt 5)
-       ├── icon.png
-       └── icon@2x.png
    ```
 
 3. Home Assistant **neu starten** (Einstellungen → System → oben rechts ⏻ → Home Assistant neu starten).
 
 Beim ersten Start lädt Home Assistant die Bibliothek `ha-philipsjs` automatisch nach. Das kann ein bis zwei Minuten dauern.
+
+### Von manueller Installation auf HACS umstellen
+
+Die Einrichtung (Kopplung, Optionen, Entitäten) bleibt erhalten, weil der Ordner und der Name `philips_titan` gleich bleiben.
+
+1. Variante A, Schritte 1–3 ausführen. HACS überschreibt dabei die Dateien in `/config/custom_components/philips_titan/`. Die Integration in Home Assistant **nicht** löschen.
+2. Home Assistant neu starten.
+3. Prüfen: Der Sensor „Integrationsversion“ zeigt die installierte Version.
+4. Icon ggf. wieder hineinkopieren (Abschnitt 5).
 
 > **Hinweis:** Ist der Fernseher bereits über die Core-Integration „Philips TV“ (`philips_js`) eingebunden, entferne diesen Eintrag vorher. Sonst existiert das Gerät doppelt. Die Core-Integration legt für Titan-OS-Fernseher ohnehin keine Entitäten an.
 
@@ -117,16 +135,17 @@ Das Integrations-Icon ist **nicht im Repository enthalten** und muss ggf. selbst
 
 ## 6. Aktualisieren
 
-1. Neue Dateien aus `src/philips_titan/` über die alten kopieren (den Ordner `brand/` dabei behalten).
-2. Home Assistant neu starten.
-3. Prüfen: Der Sensor „Integrationsversion“ zeigt die neue Version. Änderungen stehen in `CHANGELOG.md`.
+- **HACS:** Bei einer neuen Version erscheint unter Einstellungen eine Update-Meldung. **Aktualisieren** → Home Assistant neu starten.
+- **Manuell:** Neue Dateien aus `custom_components/philips_titan/` über die alten kopieren (den Ordner `brand/` dabei behalten) → Home Assistant neu starten.
 
-Die Einrichtung (Kopplung, Optionen) bleibt beim Aktualisieren erhalten.
+Danach prüfen: Der Sensor „Integrationsversion“ zeigt die neue Version. Änderungen stehen in `CHANGELOG.md`. Die Einrichtung (Kopplung, Optionen) bleibt beim Aktualisieren erhalten.
+
+> **Icon nach HACS-Update:** HACS ersetzt beim Aktualisieren den Integrationsordner. Ein selbst hinzugefügter Ordner `brand/` kann dabei verloren gehen; dann die Icons erneut hineinkopieren.
 
 ## 7. Entfernen
 
 1. Einstellungen → Geräte & Dienste → Philips TV (Titan OS) → ⋮ → **Löschen**.
-2. Ordner `/config/custom_components/philips_titan/` löschen.
+2. Bei HACS: In HACS die Integration öffnen → ⋮ → **Entfernen**. Manuell: Ordner `/config/custom_components/philips_titan/` löschen.
 3. Home Assistant neu starten.
 
 ## 8. Fehlersuche

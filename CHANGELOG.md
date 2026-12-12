@@ -2,7 +2,12 @@
 
 Alle nennenswerten Änderungen an der Integration `philips_titan`.
 Versionen folgen [Semantic Versioning](https://semver.org/lang/de/): `MAJOR.MINOR.PATCH`.
-Die Version steht in `src/philips_titan/manifest.json`.
+Die Version steht in `custom_components/philips_titan/manifest.json`.
+
+## [0.3.3] – 2026-12-12
+
+### Geändert
+- Repository-Struktur für HACS: Integration liegt jetzt unter `custom_components/philips_titan/`, dazu `hacs.json`. Installation als benutzerdefiniertes HACS-Repository möglich. Am Code der Integration hat sich nichts geändert.
 
 ## [0.3.2] – 2026-12-12
 

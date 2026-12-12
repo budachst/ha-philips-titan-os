@@ -21,7 +21,12 @@ Getestet mit einem Philips 43PUS9000/12 (Titan OS, JointSPACE 6.1.0) und Home As
 
 ## Installation
 
-Siehe [INSTALL.md](INSTALL.md). Kurzfassung: Inhalt von `src/philips_titan/` nach `/config/custom_components/philips_titan/` kopieren, Home Assistant neu starten, Integration „Philips TV (Titan OS)“ hinzufügen, **API-Version 6** wählen und den PIN vom Fernseher eingeben.
+Siehe [INSTALL.md](INSTALL.md). Kurzfassung:
+
+- **HACS (empfohlen):** HACS → ⋮ → Benutzerdefinierte Repositories → `https://github.com/budachst/ha-philips-titan-os`, Typ **Integration** → herunterladen → Home Assistant neu starten.
+- **Manuell:** Ordner `custom_components/philips_titan/` nach `/config/custom_components/philips_titan/` kopieren, Home Assistant neu starten.
+
+Danach Integration „Philips TV (Titan OS)“ hinzufügen, **API-Version 6** wählen und den PIN vom Fernseher eingeben.
 
 ## Änderungen
 

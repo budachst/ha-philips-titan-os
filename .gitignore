@@ -19,7 +19,7 @@ secrets.yaml
 .env
 
 # Brand images: manufacturer photo, not for publishing (copy to HA by hand)
-src/philips_titan/brand/
+custom_components/philips_titan/brand/
 
 # Internal project notes (device data, not for publishing)
 README_philips_titan.md
