@@ -1,0 +1,88 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Gerät ist bereits eingerichtet",
+      "discovery_failure": "Systeminformationen des gefundenen Fernsehers konnten nicht gelesen werden",
+      "pairing_failure": "Kopplung fehlgeschlagen: {error_id}",
+      "reauth_successful": "Erneute Anmeldung war erfolgreich",
+      "reconfigure_successful": "Neukonfiguration war erfolgreich",
+      "unique_id_mismatch": "Der eingegebene Host gehört zu einem anderen Philips-Fernseher."
+    },
+    "error": {
+      "cannot_connect": "Verbindung fehlgeschlagen",
+      "invalid_pin": "Ungültige PIN",
+      "unknown": "Unerwarteter Fehler"
+    },
+    "flow_title": "{name}",
+    "step": {
+      "pair": {
+        "data": {
+          "pin": "PIN-Code"
+        },
+        "description": "Gib die PIN ein, die auf dem Fernseher angezeigt wird",
+        "title": "Koppeln"
+      },
+      "reconfigure": {
+        "data": {
+          "api_version": "API-Version",
+          "host": "Host"
+        }
+      },
+      "user": {
+        "data": {
+          "api_version": "API-Version",
+          "host": "Host"
+        }
+      },
+      "zeroconf_confirm": {
+        "description": "Möchtest du den Fernseher ({name}) zu Home Assistant hinzufügen? Er schaltet sich ein und zeigt einen Kopplungscode an, den du im nächsten Schritt eingeben musst.",
+        "title": "Philips-Fernseher gefunden"
+      }
+    }
+  },
+  "device_automation": {
+    "trigger_type": {
+      "turn_on": "Einschalten des Geräts wurde angefordert"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "recording_new": {
+        "name": "Neue Aufnahme verfügbar"
+      },
+      "recording_ongoing": {
+        "name": "Aufnahme läuft"
+      }
+    },
+    "light": {
+      "ambilight": {
+        "name": "Ambilight"
+      }
+    },
+    "remote": {
+      "remote": {
+        "name": "Fernbedienung"
+      }
+    },
+    "switch": {
+      "ambilight_hue": {
+        "name": "Ambilight + Hue"
+      },
+      "screen_state": {
+        "name": "Bildschirmstatus"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "allow_notify": "Benachrichtigungsdienst erlauben"
+        },
+        "data_description": {
+          "allow_notify": "Nutzt den Benachrichtigungsdienst des Fernsehers statt regelmäßiger Abfragen. Zustandsänderungen kommen dadurch schneller an, manche Fernseher reagieren damit aber wegen Firmware-Fehlern nicht mehr."
+        }
+      }
+    }
+  }
+}

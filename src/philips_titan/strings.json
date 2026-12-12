@@ -2,7 +2,10 @@
   "config": {
     "abort": {
       "already_configured": "[%key:common::config_flow::abort::already_configured_device%]",
+      "discovery_failure": "Failed to read system information from the discovered TV",
       "pairing_failure": "Unable to pair: {error_id}",
+      "reauth_successful": "[%key:common::config_flow::abort::reauth_successful%]",
+      "reconfigure_successful": "[%key:common::config_flow::abort::reconfigure_successful%]",
       "unique_id_mismatch": "The host you entered belongs to a different Philips TV."
     },
     "error": {
@@ -21,7 +24,7 @@
       },
       "reconfigure": {
         "data": {
-          "api_version": "[%key:component::philips_js::config::step::user::data::api_version%]",
+          "api_version": "API Version",
           "host": "[%key:common::config_flow::data::host%]"
         }
       },
