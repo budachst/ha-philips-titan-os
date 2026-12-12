@@ -64,6 +64,11 @@
         "name": "[%key:component::remote::title%]"
       }
     },
+    "select": {
+      "channel": {
+        "name": "Channel"
+      }
+    },
     "switch": {
       "ambilight_hue": {
         "name": "Ambilight + Hue"

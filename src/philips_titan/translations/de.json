@@ -64,6 +64,11 @@
         "name": "Fernbedienung"
       }
     },
+    "select": {
+      "channel": {
+        "name": "Sender"
+      }
+    },
     "switch": {
       "ambilight_hue": {
         "name": "Ambilight + Hue"

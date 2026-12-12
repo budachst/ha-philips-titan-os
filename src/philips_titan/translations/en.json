@@ -64,6 +64,11 @@
         "name": "Remote"
       }
     },
+    "select": {
+      "channel": {
+        "name": "Channel"
+      }
+    },
     "switch": {
       "ambilight_hue": {
         "name": "Ambilight + Hue"

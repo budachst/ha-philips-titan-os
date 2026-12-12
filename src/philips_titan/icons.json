@@ -13,6 +13,11 @@
         "default": "mdi:television-ambient-light"
       }
     },
+    "select": {
+      "channel": {
+        "default": "mdi:television-classic"
+      }
+    },
     "switch": {
       "ambilight_hue": {
         "default": "mdi:television-ambient-light"
