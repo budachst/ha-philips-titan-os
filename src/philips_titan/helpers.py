@@ -1,4 +1,4 @@
-"""Helpers for philips_js."""
+"""Helpers for philips_titan."""
 
 from homeassistant.const import CONF_DEVICE_ID, CONF_DOMAIN, CONF_PLATFORM, CONF_TYPE
 

@@ -1,4 +1,4 @@
-"""Remote control support for Apple TV."""
+"""Remote control support for Philips TVs (Titan OS)."""
 
 import asyncio
 from collections.abc import Iterable

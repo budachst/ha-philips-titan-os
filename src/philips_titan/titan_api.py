@@ -216,19 +216,3 @@ class PhilipsTV(_BasePhilipsTV):
                 LOG.info("Channel %s not in preferred list, using list %s", value, found)
                 return found, str(ch["ccid"])
         return None
-
-    async def getChannelLists(self):
-        """Read channel lists and log named channels once (diagnostic)."""
-        r = await super().getChannelLists()
-        named = []
-        for list_id, channel_list in (self.channel_lists or {}).items():
-            for ch in channel_list.get("Channel", []):
-                if ch.get("name"):
-                    named.append(
-                        f"list={list_id} ccid={ch.get('ccid')} "
-                        f"preset={ch.get('preset')} name={ch.get('name')}"
-                    )
-        LOG.warning(
-            "Titan OS Kanalliste: %d benannte Kanaele\n%s", len(named), "\n".join(named)
-        )
-        return r
