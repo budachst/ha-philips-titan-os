@@ -1,19 +1,22 @@
 {
   "domain": "philips_titan",
   "name": "Philips TV (Titan OS)",
-  "codeowners": [],
+  "codeowners": [
+    "@budachst"
+  ],
   "config_flow": true,
   "connectivity": [
     "network"
   ],
-  "documentation": "https://www.home-assistant.io/integrations/philips_js",
+  "documentation": "https://github.com/budachst/ha-philips-titan-os",
   "integration_type": "device",
   "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/budachst/ha-philips-titan-os/issues",
   "loggers": [
     "haphilipsjs"
   ],
   "requirements": [
     "ha-philipsjs==3.3.0"
   ],
-  "version": "0.3.1"
+  "version": "0.3.2"
 }

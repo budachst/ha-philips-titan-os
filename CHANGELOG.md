@@ -4,6 +4,11 @@ Alle nennenswerten Änderungen an der Integration `philips_titan`.
 Versionen folgen [Semantic Versioning](https://semver.org/lang/de/): `MAJOR.MINOR.PATCH`.
 Die Version steht in `src/philips_titan/manifest.json`.
 
+## [0.3.2] – 2026-12-12
+
+### Geändert
+- `manifest.json`: Dokumentation, Issue-Tracker und Codeowner zeigen auf das GitHub-Repository.
+
 ## [0.3.1] – 2026-12-12
 
 ### Behoben
