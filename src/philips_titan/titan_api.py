@@ -39,6 +39,15 @@ def _same_name(a: str | None, b: str | None) -> bool:
     return bool(a and b) and a.strip().casefold() == b.strip().casefold()
 
 
+def _ccid_prefix(channels: list[dict]) -> str | None:
+    """Return the ccid prefix of a list, e.g. "3000" for ccid 300036 / preset 36."""
+    for ch in channels:
+        ccid, preset = str(ch.get("ccid", "")), str(ch.get("preset") or 0)
+        if preset != "0" and ccid.endswith(preset) and len(ccid) > len(preset):
+            return ccid[: -len(preset)]
+    return None
+
+
 class PhilipsTV(_BasePhilipsTV):
     """JointSPACE API with Titan OS workarounds."""
 
@@ -64,6 +73,7 @@ class PhilipsTV(_BasePhilipsTV):
             r = _parse_raw_channel(raw, self.last_list_id or self.preferred_list_id)
         LOG.debug("activities/tv raw: %s", raw)
         self.channel_raw = raw
+        r = self._correct_channel(r)
 
         if self._own_channel is not None:
             if self._own_channel_raw is None:
@@ -91,6 +101,39 @@ class PhilipsTV(_BasePhilipsTV):
             self._own_channel_raw = None
             self.channel = self._own_channel
         return result
+
+    def _correct_channel(self, r):
+        """Fix the channel reported by Titan OS.
+
+        Titan OS reports ccid = <list prefix> + <0-based position in the
+        channel list> instead of <prefix> + <preset>, e.g. 30001 (Das Erste
+        HD) while ZDF HD (ccid 30002, position 1) is tuned. Map the position
+        back to the real channel.
+        """
+        if not r or (ccid := (r.get("channel") or {}).get("ccid")) is None:
+            return r
+        reported = str(ccid)
+        for channel_list in (self.channel_lists or {}).values():
+            channels = channel_list.get("Channel", [])
+            prefix = _ccid_prefix(channels)
+            if not prefix or not reported.startswith(prefix):
+                continue
+            rest = reported[len(prefix) :]
+            if not rest.isdigit() or int(rest) >= len(channels):
+                continue
+            real = channels[int(rest)]
+            if not real.get("name"):
+                continue
+            LOG.debug("Reported ccid %s is %s (%s)", ccid, real["ccid"], real["name"])
+            return {
+                **r,
+                "channel": {
+                    "ccid": real["ccid"],
+                    "preset": real.get("preset"),
+                    "name": real["name"],
+                },
+            }
+        return r
 
     def list_ids(self) -> list[str]:
         """Return the ids of all channel lists and favourite lists."""
