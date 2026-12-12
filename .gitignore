@@ -17,3 +17,6 @@ venv/
 # Home Assistant / secrets
 secrets.yaml
 .env
+
+# Brand images: manufacturer photo, not for publishing (copy to HA by hand)
+src/philips_titan/brand/
