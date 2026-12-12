@@ -4,6 +4,11 @@ Alle nennenswerten Änderungen an der Integration `philips_titan`.
 Versionen folgen [Semantic Versioning](https://semver.org/lang/de/): `MAJOR.MINOR.PATCH`.
 Die Version steht in `src/philips_titan/manifest.json`.
 
+## [0.2.1] – 2026-12-12
+
+### Neu
+- Diagnose fragt bei eingeschaltetem TV einige Endpunkte nur lesend ab (`sources`, `sources/current`, `activities/current`, `context`, `applications`, `input`, `inputs`, `menuitems/settings/structure`) und speichert Status und Antwort. Damit sollen die Quellen-IDs für den Eingangswechsel ermittelt werden.
+
 ## [0.2.0] – 2026-12-12
 
 ### Neu

@@ -26,6 +26,11 @@ async def async_get_config_entry_diagnostics(
     coordinator = entry.runtime_data
     api = coordinator.api
 
+    probes = {}
+    if api.on:
+        for path in api.PROBE_PATHS:
+            probes[path] = await api.probe(path)
+
     return {
         "entry": async_redact_data(entry.as_dict(), TO_REDACT),
         "data": {
@@ -55,4 +60,5 @@ async def async_get_config_entry_diagnostics(
             "channel_lists": api.channel_lists,
             "favorite_lists": api.favorite_lists,
         },
+        "probes": probes,
     }

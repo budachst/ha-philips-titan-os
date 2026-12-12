@@ -216,3 +216,30 @@ class PhilipsTV(_BasePhilipsTV):
                 LOG.info("Channel %s not in preferred list, using list %s", value, found)
                 return found, str(ch["ccid"])
         return None
+
+    # Read-only endpoints checked for diagnostics, to find out how Titan OS
+    # handles input sources. GET only, nothing is changed on the TV.
+    PROBE_PATHS = (
+        "sources",
+        "sources/current",
+        "activities/current",
+        "context",
+        "applications",
+        "input",
+        "inputs",
+        "menuitems/settings/structure",
+    )
+
+    async def probe(self, path: str, limit: int = 20000) -> dict:
+        """GET a path and return status and body, without marking it dead."""
+        try:
+            resp = await self.session.get(self._url(path))
+        except Exception as err:  # noqa: BLE001 - diagnostics only
+            return {"error": f"{type(err).__name__}: {err}"}
+        text = resp.text
+        return {
+            "status": resp.status_code,
+            "content_type": resp.headers.get("content-type"),
+            "body": text[:limit],
+            "truncated": len(text) > limit,
+        }
