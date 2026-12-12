@@ -18,6 +18,11 @@
         "default": "mdi:television-classic"
       }
     },
+    "sensor": {
+      "integration_version": {
+        "default": "mdi:information-outline"
+      }
+    },
     "switch": {
       "ambilight_hue": {
         "default": "mdi:television-ambient-light"

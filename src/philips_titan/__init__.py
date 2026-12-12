@@ -23,6 +23,7 @@ PLATFORMS = [
     Platform.MEDIA_PLAYER,
     Platform.REMOTE,
     Platform.SELECT,
+    Platform.SENSOR,
     Platform.SWITCH,
 ]
 

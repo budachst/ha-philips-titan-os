@@ -69,6 +69,11 @@
         "name": "Sender"
       }
     },
+    "sensor": {
+      "integration_version": {
+        "name": "Integrationsversion"
+      }
+    },
     "switch": {
       "ambilight_hue": {
         "name": "Ambilight + Hue"

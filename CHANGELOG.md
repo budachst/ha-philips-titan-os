@@ -1,0 +1,29 @@
+# Changelog
+
+Alle nennenswerten Änderungen an der Integration `philips_titan`.
+Versionen folgen [Semantic Versioning](https://semver.org/lang/de/): `MAJOR.MINOR.PATCH`.
+Die Version steht in `src/philips_titan/manifest.json`.
+
+## [0.2.0] – 2026-12-12
+
+### Neu
+- Senderwechsel über die Standard-Senderliste (Option „Standard-Senderliste“, Standard `favsat` = „Bevorzugte Satellitensender“); der TV bleibt auf dieser Liste.
+- `media_player.play_media` akzeptiert Sendernamen, ccids, Platznummern und `<Liste>/<ccid>`; Liste pro Aufruf über `extra: {channel_list: …}`.
+- Auswahlliste „Sender“ (`select`) mit den Sendern der Standardliste.
+- Option „Ton über Soundbar (ARC)“: blendet Lautstärke-Schieber und -Wert aus, Lauter/Leiser bleiben (per CEC).
+- Diagnose-Sensor „Integrationsversion“.
+- Geräte-Trigger „Einschalten des Geräts wurde angefordert“.
+- Übersetzungen Deutsch und Englisch.
+- Diagnose enthält die Rohantwort von `activities/tv` und die zuletzt verwendete Senderliste.
+
+### Behoben
+- Kanalwechsel funktionierte nicht (Liste `all` gibt es auf Titan OS nicht).
+- Falscher Sender in der Anzeige: Titan OS meldet die Position in der Senderliste statt der Platznummer; wird jetzt umgerechnet.
+- Texte im Einrichtungsdialog und Entitätsnamen fehlten (Custom-Integrationen brauchen `translations/`).
+
+### Entfernt
+- WARNING-Log aller Kanallisten bei jedem Einschalten (Listen stehen in der Diagnose).
+
+## [0.1.0] – 2026-12-11
+
+- Erste Version: Kopie der Core-Integration `philips_js` mit Workaround für das ungültige JSON von `activities/tv`.

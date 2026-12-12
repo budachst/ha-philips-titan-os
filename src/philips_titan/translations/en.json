@@ -69,6 +69,11 @@
         "name": "Channel"
       }
     },
+    "sensor": {
+      "integration_version": {
+        "name": "Integration version"
+      }
+    },
     "switch": {
       "ambilight_hue": {
         "name": "Ambilight + Hue"
